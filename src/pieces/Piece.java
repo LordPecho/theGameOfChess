@@ -36,6 +36,7 @@ public abstract class Piece {
      * @param type set the type of the piece (can be: pawn, rook, knight, bishop, queen, king)
      */
     public Piece(int row, int col,boolean isWhite, String type){
+        //unsure if row and col is needed anymore in the Piece class since BoardSquare exists 
         this.row = row;
         this.col = col;
         this.isWhite = isWhite;

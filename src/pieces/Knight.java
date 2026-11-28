@@ -30,6 +30,7 @@ public class Knight extends Piece  {
         super(row, col, isWhite, "knight");
     }//Knight
 
+    @Deprecated 
     @Override
     public boolean getMovement(int rowInput, int colInput) {
         if(((this.getCol() + 2 == colInput || 
@@ -51,7 +52,7 @@ public class Knight extends Piece  {
         
         if(((!newSquare.isEmpty() && newSquare.getPiece().getPieceColor() != this.getPieceColor()) ||
             newSquare.isEmpty()) &&
-            
+
                 (((oldSquare.getCol() + 2 == newSquare.getCol() ||
                  oldSquare.getCol() - 2 == newSquare.getCol()) && 
                     (oldSquare.getRow() + 1 == newSquare.getRow() ||

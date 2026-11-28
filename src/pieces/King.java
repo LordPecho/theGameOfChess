@@ -27,6 +27,7 @@ public class King extends Piece  {
         super(row, col, isWhite, "king");
     }//King
 
+    @Deprecated 
     @Override 
     public boolean getMovement(int rowInput, int colInput){
         if( ((this.getCol() == colInput-1) && 
