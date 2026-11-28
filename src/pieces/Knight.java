@@ -32,29 +32,41 @@ public class Knight extends Piece  {
 
     @Override
     public boolean getMovement(int rowInput, int colInput) {
-        if(((this.getCol() + 2 == colInput || this.getCol() - 2 == colInput) && (this.getRow() + 1 == rowInput ||  this.getRow() - 1 == rowInput)) ||
-            ((this.getRow() + 2 == rowInput || this.getRow() - 2 == rowInput) && (this.getCol() + 1 == colInput ||  this.getCol() - 1 == colInput))){
+        if(((this.getCol() + 2 == colInput || 
+            this.getCol() - 2 == colInput) && 
+            (this.getRow() + 1 == rowInput ||  
+            this.getRow() - 1 == rowInput)) ||
+            ((this.getRow() + 2 == rowInput || 
+            this.getRow() - 2 == rowInput) && 
+            (this.getCol() + 1 == colInput ||  
+            this.getCol() - 1 == colInput))){
                 return true;
             }else{
                 return false;
             }
         }//getMovements
         
-        @Override
-        public boolean getMovement(BoardSquare newSquare, BoardSquare oldSquare) {
+    @Override
+    public boolean getMovement(BoardSquare newSquare, BoardSquare oldSquare) {
+        
+        if(((!newSquare.isEmpty() && newSquare.getPiece().getPieceColor() != this.getPieceColor()) ||
+            newSquare.isEmpty()) &&
             
-            if(((!newSquare.isEmpty() && newSquare.getPiece().getPieceColor() != this.getPieceColor()) ||
-                newSquare.isEmpty()) &&
-                    (((oldSquare.getCol() + 2 == newSquare.getCol() || oldSquare.getCol() - 2 == newSquare.getCol()) && 
-                        (oldSquare.getRow() + 1 == newSquare.getRow() ||  oldSquare.getRow() - 1 == newSquare.getRow())) ||
-                    ((oldSquare.getRow() + 2 == newSquare.getRow() || oldSquare.getRow() - 2 == newSquare.getRow()) && 
-                        (oldSquare.getCol() + 1 == newSquare.getCol() ||  oldSquare.getCol() - 1 == newSquare.getCol())))){
-                return true;
-            
-        }
-            else{
-                return false;
-        }
+                (((oldSquare.getCol() + 2 == newSquare.getCol() ||
+                 oldSquare.getCol() - 2 == newSquare.getCol()) && 
+                    (oldSquare.getRow() + 1 == newSquare.getRow() ||
+                    oldSquare.getRow() - 1 == newSquare.getRow())) ||
+
+                ((oldSquare.getRow() + 2 == newSquare.getRow() ||
+                 oldSquare.getRow() - 2 == newSquare.getRow()) &&
+                    (oldSquare.getCol() + 1 == newSquare.getCol() ||
+                     oldSquare.getCol() - 1 == newSquare.getCol())))){
+            return true;
+        
+    }
+        else{
+            return false;
+    }
     
 
     }//getMovement

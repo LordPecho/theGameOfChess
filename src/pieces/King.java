@@ -51,7 +51,27 @@ public class King extends Piece  {
 
     @Override
     public boolean getMovement(BoardSquare newSquare, BoardSquare oldSquare) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getMovement'");
+        if(((!newSquare.isEmpty() && newSquare.getPiece().getPieceColor() != this.getPieceColor()) ||
+            newSquare.isEmpty()) &&
+
+            ( ((oldSquare.getCol() == newSquare.getCol()-1) && 
+                ((oldSquare.getRow()+1) == newSquare.getRow() || 
+                (oldSquare.getRow()-1) == newSquare.getRow() || 
+                (oldSquare.getRow()) == newSquare.getRow())) ||
+
+             ((oldSquare.getCol() == newSquare.getCol()) && 
+                ((oldSquare.getRow()+1) == newSquare.getRow() || 
+                (oldSquare.getRow()-1) == newSquare.getRow())) ||
+
+             ((oldSquare.getCol() == newSquare.getCol()+1) && 
+                ((oldSquare.getRow()+1) == newSquare.getRow() || 
+                (oldSquare.getRow()-1) == newSquare.getRow() || 
+                (oldSquare.getRow()) == newSquare.getRow())))
+        ){
+            return true;
+        }else{
+            return false;
+        }
+
     }
 }//King end of class

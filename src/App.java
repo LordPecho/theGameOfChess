@@ -7,11 +7,11 @@ public class App {
 
     public static void main(String[] args) throws Exception {
 
+        
         CreationOfThePieces board = new CreationOfThePieces();
         board.testPieceLocations();
-        board.testIndividualSquare(4, 4);
 
-        board.testPieceMovement(0, 1);
+        board.testPieceMovement(4, 4);
 
         //knight.testTheBoardMovement(board.getBoard(), board.getSingleBoardSquare(0, 1));
 
