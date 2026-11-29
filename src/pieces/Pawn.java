@@ -14,7 +14,8 @@ import board.BoardSquare;
 public class Pawn extends Piece  {
 
     private int startingRow;
-
+    private int movement1Square = 1; 
+    private int movement2Squares = 2; 
     //The default value = pawn
     /**
      * Set the pawn piece
@@ -27,6 +28,10 @@ public class Pawn extends Piece  {
     public Pawn(int row, int col, boolean isWhite){
         // using the parent constructor
         super(row, col, isWhite, "pawn");
+        if(!isWhite){
+            this.movement1Square *= -1; 
+            this.movement2Squares *= -1; 
+        }
         this.startingRow = row;
     }//Pawn
 
@@ -37,10 +42,8 @@ public class Pawn extends Piece  {
     @Override 
     public boolean getMovement(int rowInput, int colInput){
 
-        if((this.getCol() == colInput && this.getRow()+1 == rowInput && this.getPieceColor()) || 
-            (this.getCol() == colInput) && this.getRow()+2 == rowInput && this.getRow() == startingRow && this.getPieceColor() ||
-            (this.getCol() == colInput && this.getRow()-1 == rowInput && !this.getPieceColor()) || 
-            (this.getCol() == colInput) && this.getRow()-2 == rowInput && this.getRow() == startingRow && !this.getPieceColor()){
+        if((this.getCol() == colInput && this.getRow() + movement1Square == rowInput) || 
+            (this.getCol() == colInput) && this.getRow() + movement2Squares == rowInput && this.getRow() == startingRow){
             return true;
         }
         else{
